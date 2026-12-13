@@ -76,28 +76,17 @@ results below were obtained later through a local VS Code SQLTools profile.
 
 ### Railway verification performed (2026-12-13)
 
-- **Connection:** SQLTools connected to database `railway`; the read-only connection check returned MySQL `9.7.4` and user `root@%`. No password was displayed. Shell environment variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQL_URL` were not set; the live check used a local VS Code SQLTools profile outside this repository.
+- **Connection:** SQLTools connected to database `railway`; the read-only connection check returned MySQL `9.7.4` and user `root@%`. The connection test selected no password field. Shell environment variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQL_URL` were not set; the live check used a local VS Code SQLTools profile outside this repository.
 - **Before DDL:** `SHOW TABLES` returned no tables in the selected database.
 - **DDL:** `sql/01_ddl.sql` was executed. A following `SHOW TABLES` returned `categories`, `menu_items`, and `restaurants`.
-- **Seed statements:** `sql/02_dml_inster.sql` was submitted through SQLTools and its three INSERT statements appeared in query history. Row counts were not independently checked, so expected counts are not reported as verified.
-- **Q5:** Execution failed with `Table 'railway.reviews' doesn't exist`.
-- **Q6–Q8, constraints, UPDATE, DELETE:** Not verified in this session. Do not treat query-history entries or script contents as successful execution evidence.
+- **Seed data:** Live counts are `restaurants=10`, `categories=10`, and `menu_items=12`.
+- **Keys:** `information_schema.KEY_COLUMN_USAGE` confirmed primary keys on all three tables, unique keys on restaurant/category names, and both `menu_items` foreign keys to `restaurants.restaurant_id` and `categories.category_id`.
+- **Q5:** Executed; failed because `railway.reviews` does not exist.
+- **Q6:** Executed; failed because `railway.order_item` does not exist.
+- **Q7:** Executed successfully; returned six menu items above average: Cypriot Meze Plate (19.00), Salmon Nigiri Set (18.00), Seafood Linguine (16.50), Classic Beef Burger (14.50), Chicken Tikka (14.00), and Margherita Pizza (13.00).
+- **Q8:** Executed successfully; returned 100 rows (10 restaurants × 10 categories), including zero-count pairs.
+- **UPDATE:** Both statements in `sql/03_dml_update_delete.sql` ran. Verification returned restaurant 1's phone as `+357 22 100011` and menu item 1's price as `11.00`.
+- **DELETE:** The test inserted and deleted temporary menu item 999. Verification returned zero matching rows.
+The project scripts do not embed Railway credentials. Copy `.env.example` to `.env` and fill it locally from Railway's MySQL service variables, or use Railway's `MYSQL_URL` if supplied. `.env` is ignored by Git. This repository contains SQL scripts only, not an application connection module; the SQLTools session used a local profile, so the app itself has not been configured or verified to load environment variables.
 
-The project scripts do not embed Railway credentials. For CLI/manual use, set `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` in the local environment (or use Railway's `MYSQL_URL` if supplied) and connect with a MySQL client without putting the values in source control. The local SQLTools profile credentials should be moved to a secret-backed environment configuration before claiming the app itself is configured to use environment variables.
-
-### Evidence checklist
-
-In MySQL Workbench or the team's Railway-connected SQL client, capture genuine result
-screenshots after running the scripts above:
-
-1. Successful execution of `01_ddl.sql` and the table list showing all three tables.
-2. Row counts after `02_dml_inster.sql`: 10 restaurants, 10 categories, 12 menu items.
-3. Q5 result grid (after integrating `reviews`).
-4. Q6 result grid (after integrating `order_item`).
-5. Q7 result grid.
-6. Q8 result grid.
-7. The two UPDATE statements and a SELECT confirming the changed phone and price.
-8. The DELETE statement and a SELECT confirming menu item ID 999 is absent.
-
-Do not present screenshots for Q5 or Q6 until the required team tables have been
-integrated and the queries have run successfully.
+Q5 and Q6 can be rerun after the owning members integrate `reviews(restaurant_id, rating)` and `order_item(menu_item_id, quantity)` with the expected columns. No other member's tables were changed.
