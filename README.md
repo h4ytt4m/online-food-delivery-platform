@@ -10,7 +10,7 @@ The database is designed to manage customers, restaurants, menu items, delivery 
 
 ## ER Diagram
 
-![ER Diagram](erd/online-food-delivery-platform.png)
+![ER Diagram](erd/online-food-delivery-platform_erd.jpeg)
 
 The editable ER diagram is available in [Draw.io format](erd/online_food_delivery_erd.drawio).
 
@@ -80,4 +80,7 @@ online-food-delivery-platform/
 
 ## Project Team
 
-CMPE343 – Database Management Systems and Programming I
+CMPE343 – Database Management Systems and Programming I  
+
+
+22312046    HAITAM BOUZID 
