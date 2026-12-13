@@ -71,10 +71,19 @@ the singular name `order_item`, so Q6 follows that listed name.
 Run the scripts in this order in MySQL: `01_ddl.sql`, `02_dml_inster.sql`,
 `03_dml_update_delete.sql`, then `04_queries.sql`. Q5 and Q6 require the other
 members' tables to exist first. This repository contains no ERD, screenshot/report
-assets, Railway connection configuration, or other members' DDL. At implementation
-time, no MySQL client was available and `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`,
-`MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQL_URL` were not set. Therefore, no SQL execution
-or Railway connection is claimed as tested.
+assets, Railway connection configuration, or other members' DDL. The verification
+results below were obtained later through a local VS Code SQLTools profile.
+
+### Railway verification performed (2026-12-13)
+
+- **Connection:** SQLTools connected to database `railway`; the read-only connection check returned MySQL `9.7.4` and user `root@%`. No password was displayed. Shell environment variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQL_URL` were not set; the live check used a local VS Code SQLTools profile outside this repository.
+- **Before DDL:** `SHOW TABLES` returned no tables in the selected database.
+- **DDL:** `sql/01_ddl.sql` was executed. A following `SHOW TABLES` returned `categories`, `menu_items`, and `restaurants`.
+- **Seed statements:** `sql/02_dml_inster.sql` was submitted through SQLTools and its three INSERT statements appeared in query history. Row counts were not independently checked, so expected counts are not reported as verified.
+- **Q5:** Execution failed with `Table 'railway.reviews' doesn't exist`.
+- **Q6–Q8, constraints, UPDATE, DELETE:** Not verified in this session. Do not treat query-history entries or script contents as successful execution evidence.
+
+The project scripts do not embed Railway credentials. For CLI/manual use, set `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` in the local environment (or use Railway's `MYSQL_URL` if supplied) and connect with a MySQL client without putting the values in source control. The local SQLTools profile credentials should be moved to a secret-backed environment configuration before claiming the app itself is configured to use environment variables.
 
 ### Evidence checklist
 
