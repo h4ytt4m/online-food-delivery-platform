@@ -80,7 +80,11 @@ online-food-delivery-platform/
 
 ## Project Team
 
-CMPE343 – Database Management Systems and Programming I  
+CMPE343 – Database Management Systems and Programming I
 
-Student ID      Name and Surname               Contribution
-22312046        HAITAM BOUZID                 
+| Student ID | Name and Surname | Contribution |
+|---|---|---|
+| 22312046 | HAITAM BOUZID | Project leadership, database design, customer and address tables, and Q1–Q4 |
+|  |  |  |
+|  |  |  |
+|  |  |  |
