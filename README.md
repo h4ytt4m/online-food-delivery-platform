@@ -40,7 +40,7 @@ The relational data model presents the database tables, their attributes, primar
 | File | Description |
 |---|---|
 | `01_ddl.sql` | Creates database tables. |
-| `02_dml_inster.sql` | Inserts sample data. |
+| `02_dml_insert.sql` | Inserts sample data. |
 | `03_dml_update_delete.sql` | Demonstrates UPDATE and DELETE operations. |
 | `04_queries.sql` | Contains the assigned SQL queries. |
 
@@ -49,7 +49,7 @@ The relational data model presents the database tables, their attributes, primar
 Execute the SQL scripts in the following order using MySQL:
 
 1. `01_ddl.sql` – Create the tables.
-2. `02_dml_inster.sql` – Insert sample data.
+2. `02_dml_insert.sql` – Insert sample data.
 3. `03_dml_update_delete.sql` – Perform UPDATE and DELETE operations.
 4. `04_queries.sql` – Execute the database queries.
 
@@ -71,7 +71,7 @@ online-food-delivery-platform/
 │   └── online_food_delivery_erd.drawio
 ├── sql/
 │   ├── 01_ddl.sql
-│   ├── 02_dml_inster.sql
+│   ├── 02_dml_insert.sql
 │   ├── 03_dml_update_delete.sql
 │   └── 04_queries.sql
 ├── README.md

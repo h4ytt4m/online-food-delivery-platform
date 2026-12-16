@@ -48,7 +48,7 @@ ORDER BY
     registration_month;
 
 
--- Q5: Average review rating per restaurant, including restaurants with no reviews.
+-- Q5: Calculate the average review rating for restaurants with at least three reviews.
 SELECT r.name AS restaurant_name, AVG(rv.rating) AS average_rating
 FROM restaurants AS r
 LEFT JOIN orders AS o ON o.restaurant_id = r.restaurant_id
