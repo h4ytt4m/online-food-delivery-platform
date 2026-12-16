@@ -1,25 +1,55 @@
--- CMPE343 Online Food Delivery Platform
--- Member 2 tables. The project ER diagram and other members' DDL were not
--- present in the repository when this section was prepared.
-
-CREATE TABLE IF NOT EXISTS restaurants (
-    restaurant_id INT AUTO_INCREMENT PRIMARY KEY,
-    restaurant_name VARCHAR(100) NOT NULL UNIQUE,
-    address VARCHAR(255) NOT NULL,
-    phone VARCHAR(20)
+-- Create Customer table
+CREATE TABLE customers (
+    customer_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20),
+    registration_date DATE DEFAULT (CURRENT_DATE)
 );
 
-CREATE TABLE IF NOT EXISTS categories (
+-- Create addresses table
+CREATE TABLE addresses (
+    address_id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    street VARCHAR(100) NOT NULL,
+    city VARCHAR(50) NOT NULL,
+    postal_code VARCHAR(20),
+    is_default CHAR(1) NOT NULL DEFAULT 'N',
+
+ CONSTRAINT chk_addresses_is_default
+ CHECK ( is_default IN ('Y' , 'N')),
+
+  CONSTRAINT fk_addresses_is_customer
+  FOREIGN KEY (customer_id)
+  REFERENCES customers (customer_id)
+);
+
+
+
+-- Create restaurants table
+
+CREATE TABLE  restaurants (
+    restaurant_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    cuisine_type VARCHAR(50) NOT NULL,
+    phone VARCHAR(20),
+   city VARCHAR(50) NOT NULL,
+    opening_date DATE
+);
+
+-- Create categories table 
+CREATE TABLE categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
     category_name VARCHAR(80) NOT NULL UNIQUE
 );
 
-CREATE TABLE IF NOT EXISTS menu_items (
-    menu_item_id INT AUTO_INCREMENT PRIMARY KEY,
+-- Create menu_items table
+CREATE TABLE  menu_items (
+    item_id INT AUTO_INCREMENT PRIMARY KEY,
     restaurant_id INT NOT NULL,
     category_id INT NOT NULL,
     item_name VARCHAR(120) NOT NULL,
-    description VARCHAR(255),
     price DECIMAL(8,2) NOT NULL,
     is_available BOOLEAN NOT NULL DEFAULT TRUE,
     CONSTRAINT chk_menu_items_price CHECK (price >= 0),

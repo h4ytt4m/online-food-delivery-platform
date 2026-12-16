@@ -13,3 +13,5 @@
 Thumbs.db
 
 *.session.sql
+# Ignore this file itself
+.gitignore

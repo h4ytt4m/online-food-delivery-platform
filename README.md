@@ -10,7 +10,7 @@ The database is designed to manage customers, restaurants, menu items, delivery 
 
 ## ER Diagram
 
-![ER Diagram](erd/online-food-delivery-platform_erd.jpeg)
+![ER Diagram](erd/ERD_online_delivery_platform.jpeg)
 
 The editable ER diagram is available in [Draw.io format](erd/online_food_delivery_erd.drawio).
 
@@ -67,7 +67,7 @@ Execute the SQL scripts in the following order using MySQL:
 online-food-delivery-platform/
 ├── erd/
 │   ├── Relational_model.md
-│   ├── online-food-delivery-platform.png
+│   ├── ERD_online_delivery_platform.jpeg
 │   └── online_food_delivery_erd.drawio
 ├── sql/
 │   ├── 01_ddl.sql
@@ -82,5 +82,5 @@ online-food-delivery-platform/
 
 CMPE343 – Database Management Systems and Programming I  
 
-
-22312046    HAITAM BOUZID 
+Student ID      Name and Surname               Contribution
+22312046        HAITAM BOUZID                 
