@@ -10,10 +10,10 @@ Addresses (address_id PK, customer_id FK → Customers, street, city, postal_cod
 
 Menu_Items (item_id PK, restaurant_id FK → Restaurants, category_id FK → Categories, item_name, price, is_available)
 
-Orders (order_id PK, customer_id FK → Customers, restaurant_id FK → Restaurants, courier_id FK → Couriers, address_id FK → Addresses, order_date, status, delivery_fee)
-
 Order_Items (order_id PK/FK → Orders, item_id PK/FK → Menu_Items, quantity, unit_price)
 
-Payments (payment_id PK, order_id FK → Orders, amount, method, payment_date, payment_status)
+Orders (order_id PK, customer_id FK → Customers, UNIQUE(order_id, customer_id), restaurant_id FK → Restaurants, courier_id FK → Couriers, address_id FK → Addresses, order_date, status, delivery_fee)
 
-Reviews (review_id PK, order_id FK → Orders, customer_id FK → Customers, rating, comment, review_date)
+Payments (payment_id PK, order_id FK → Orders, UNIQUE, amount, method, payment_date, payment_status)
+
+Reviews (review_id PK, order_id, customer_id, FK(order_id, customer_id) → Orders(order_id, customer_id), UNIQUE(order_id), rating, comment, review_date)
