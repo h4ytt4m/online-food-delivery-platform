@@ -1,17 +1,19 @@
 -- Insert sample customers
+
 INSERT INTO customers
     (customer_id, first_name, last_name, email, phone, registration_date)
 VALUES
-(1, 'Ahmed', 'Ali', 'ahmed.ali@example.com', '+357 99100001', '2025-01-10'),
-(2, 'Sara', 'Hassan', 'sara.hassan@example.com', '+357 99100002', '2021-01-15'),
-(3, 'Omar', 'Khaled', 'omar.khaled@example.com', '+357 99100003', '2026-02-05'),
-(4, 'Mariam', 'Yusuf', 'mariam.yusuf@example.com', '+357 99100004', '2022-02-20'),
-(5, 'Youssef', 'Ibrahim', 'youssef.ibrahim@example.com', '+357 99100005', '2026-03-12'),
-(6, 'Lina', 'Mahmoud', 'lina.mahmoud@example.com', '+357 99100006', '2026-04-08'),
-(7, 'Adam', 'Nasser', 'adam.nasser@example.com', '+357 99100007', '2024-05-17'),
-(8, 'Nour', 'Samir', 'nour.samir@example.com', '+357 99100008', '2026-06-21'),
-(9, 'Khaled', 'Saleh', 'khaled.saleh@example.com', '+357 99100009', '2023-07-03'),
-(10, 'Layla', 'Othman', 'layla.othman@example.com', '+357 99100010', '2024-08-14');
+(1, 'Ahmed', 'Ali', 'ahmed.ali@gmail.com', '+357 99100001', '2025-01-10'),
+(2, 'Sara', 'Hassan', 'sara.hassan@outlook.com', '+357 99100002', '2021-01-15'),
+(3, 'Omar', 'Khaled', 'omar.khaled@yahoo.com', '+357 99100003', '2026-02-05'),
+(4, 'Mariam', 'Yusuf', 'mariam.yusuf@icloud.com', '+357 99100004', '2022-02-20'),
+(5, 'Youssef', 'Ibrahim', 'youssef.ibrahim@gmail.com', '+357 99100005', '2026-03-12'),
+(6, 'Lina', 'Mahmoud', 'lina.mahmoud@outlook.com', '+357 99100006', '2026-04-08'),
+(7, 'Adam', 'Nasser', 'adam.nasser@yahoo.com', '+357 99100007', '2024-05-17'),
+(8, 'Nour', 'Samir', 'nour.samir@icloud.com', '+357 99100008', '2026-06-21'),
+(9, 'Khaled', 'Saleh', 'khaled.saleh@gmail.com', '+357 99100009', '2023-07-03'),
+(10, 'Layla', 'Othman', 'layla.othman@outlook.com', '+357 99100010', '2024-08-14');
+
 
 -- Insert sample delivery addresses.
 INSERT INTO addresses
