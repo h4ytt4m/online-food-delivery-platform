@@ -80,3 +80,69 @@ LEFT JOIN menu_items AS mi
    AND mi.category_id = c.category_id
 GROUP BY r.restaurant_id, r.name, c.category_id, c.category_name
 ORDER BY r.name, c.category_name;
+
+
+
+-- Q13: Total revenue, number of payments and average payment for each payment method.
+SELECT
+    method,
+    COUNT(*) AS number_of_payments,
+    SUM(amount) AS total_revenue,
+    ROUND(AVG(amount), 2) AS average_payment
+FROM payments
+WHERE payment_status = 'paid'
+GROUP BY method
+ORDER BY total_revenue DESC;
+
+-- Q14: Restaurants with an average order payment above the overall average.
+SELECT
+    r.name AS restaurant_name,
+    COUNT(p.payment_id) AS paid_orders,
+    ROUND(AVG(p.amount), 2) AS average_order_value
+FROM restaurants AS r
+JOIN orders AS o
+    ON r.restaurant_id = o.restaurant_id
+JOIN payments AS p
+    ON o.order_id = p.order_id
+WHERE p.payment_status = 'paid'
+GROUP BY
+    r.restaurant_id,
+    r.name
+HAVING AVG(p.amount) > (
+    SELECT AVG(amount)
+    FROM payments
+    WHERE payment_status = 'paid'
+)
+ORDER BY average_order_value DESC;
+
+-- Q15: Show low ratings (1 or 2 stars) with the first 30 characters of the comment.
+SELECT
+    rv.review_id,
+    rv.review_date,
+    CONCAT(c.first_name, ' ', c.last_name) AS customer_name,
+    r.name AS restaurant_name,
+    rv.rating,
+    SUBSTR(rv.comment, 1, 30) AS comment_preview,
+    LENGTH(rv.comment) AS comment_length
+FROM reviews AS rv
+JOIN customers AS c
+    ON rv.customer_id = c.customer_id
+JOIN orders AS o
+    ON rv.order_id = o.order_id
+JOIN restaurants AS r
+    ON o.restaurant_id = r.restaurant_id
+WHERE rv.rating BETWEEN 1 AND 2
+ORDER BY rv.rating, rv.review_date DESC;
+
+-- Q16: Customers who ordered from both an Italian and an Indian restaurant.
+SELECT c.customer_id, c.first_name, c.last_name
+FROM customers AS c
+JOIN orders AS o ON c.customer_id = o.customer_id
+JOIN restaurants AS r ON o.restaurant_id = r.restaurant_id
+WHERE r.cuisine_type = 'Italian'
+INTERSECT
+SELECT c.customer_id, c.first_name, c.last_name
+FROM customers AS c
+JOIN orders AS o ON c.customer_id = o.customer_id
+JOIN restaurants AS r ON o.restaurant_id = r.restaurant_id
+WHERE r.cuisine_type = 'Indian';
