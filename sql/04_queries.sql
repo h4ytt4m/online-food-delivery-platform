@@ -122,7 +122,8 @@ SELECT
 FROM orders AS o
 JOIN order_items AS oi
     ON o.order_id = oi.order_id
-WHERE o.order_date >= SUBDATE(CURRENT_DATE() , INTERVAL 30 DAY)
+WHERE o.order_date >= SUBDATE(CURRENT_DATE(), INTERVAL 30 DAY)
+    AND o.order_date <= CURRENT_DATE()
     AND o.status = 'delivered'
 GROUP BY o.order_date
 ORDER BY o.order_date;

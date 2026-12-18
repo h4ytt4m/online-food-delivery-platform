@@ -66,7 +66,7 @@ CREATE TABLE  menu_items (
     item_name VARCHAR(120) NOT NULL,
     price DECIMAL(8,2) NOT NULL,
     is_available BOOLEAN NOT NULL DEFAULT TRUE,
-    CONSTRAINT chk_menu_items_price CHECK (price >= 0),
+    CONSTRAINT chk_menu_items_price CHECK (price > 0),
     CONSTRAINT fk_menu_items_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES restaurants (restaurant_id),
     CONSTRAINT fk_menu_items_category FOREIGN KEY (category_id)
