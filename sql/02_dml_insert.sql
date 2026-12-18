@@ -12,7 +12,8 @@ VALUES
 (7, 'Adam', 'Nasser', 'adam.nasser@yahoo.com', '+357 99100007', '2024-05-17'),
 (8, 'Nour', 'Samir', 'nour.samir@icloud.com', '+357 99100008', '2026-06-21'),
 (9, 'Khaled', 'Saleh', 'khaled.saleh@gmail.com', '+357 99100009', '2023-07-03'),
-(10, 'Layla', 'Othman', 'layla.othman@outlook.com', '+357 99100010', '2024-08-14');
+(10, 'Layla', 'Othman', 'layla.othman@outlook.com', '+357 99100010', '2024-08-14')
+(11, 'Daniel', 'George', 'daniel.george@gmail.com','+357 99100011', '2026-12-10');
 
 -- Insert sample delivery addresses.
 INSERT INTO addresses
