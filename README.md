@@ -53,8 +53,6 @@ Execute the SQL scripts in the following order using MySQL:
 3. `03_dml_update_delete.sql` – Perform UPDATE and DELETE operations.
 4. `04_queries.sql` – Execute the database queries.
 
-**Note:** Some queries depend on tables that are not yet included in the current DDL scripts. The complete team database schema must be integrated before all queries can run successfully.
-
 ## Technologies
 
 - MySQL
@@ -84,7 +82,7 @@ CMPE343 – Database Management Systems and Programming I
 
 | Student ID | Name and Surname | Contribution |
 |---|---|---|
-| 22312046 | HAITAM BOUZID | Project leadership, database design, customer and address tables, and Q1–Q4 |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| 22312046 | HAITAM BOUZID | Designed the database structure and managed the project. Implemented the Customers and Addresses tables, sample data, and Queries Q1–Q4. Prepared the README and managed the GitHub repository.|
+|22211675  | AHMED ABASS | Implemented the Restaurants, Categories, and Menu Items tables, including their sample data and modification operations. Developed Queries Q5–Q8. |
+|22319642 |ABDELRAHMAN MOHAMMED  |Implemented the Couriers, Orders, and Order Items tables, including their sample data and modification operations. Developed Queries Q9–Q12.|
+|22211329 | Saman Mirzayi |Implemented the Payments and Reviews tables, including their sample data and modification operations. Developed Queries Q13–Q16.|
