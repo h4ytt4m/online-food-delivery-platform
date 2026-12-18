@@ -14,7 +14,6 @@ VALUES
 (9, 'Khaled', 'Saleh', 'khaled.saleh@gmail.com', '+357 99100009', '2023-07-03'),
 (10, 'Layla', 'Othman', 'layla.othman@outlook.com', '+357 99100010', '2024-08-14');
 
-
 -- Insert sample delivery addresses.
 INSERT INTO addresses
     (address_id, customer_id, street, city, postal_code, is_default)
