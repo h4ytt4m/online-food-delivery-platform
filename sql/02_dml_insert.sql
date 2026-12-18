@@ -184,12 +184,12 @@ INSERT INTO reviews
     (review_id, order_id, customer_id, rating, comment, review_date)
 VALUES
 (1, 1, 1, 5, 'Salad was fresh and the lemonade was great', '2026-11-21'),
-(2, 2, 2, 4, 'Good souvlaki and the grill plate was big', '2024-11-23'),
-(3, 3, 3, 5, 'Best linguine I ordered online', '2025-11-26'),
-(4, 4, 4, 2, 'Chicken tikka was cold when it arrived', '2025-11-29'),
-(5, 5, 5, 4, 'Fresh sushi, miso soup was nice', '2022-12-02'),
-(6, 6, 6, 3, 'Bowls were ok but a bit expensive', '2024-12-04'),
-(7, 7, 7, 5, 'Pizza was hot and very tasty', '2025-12-06'),
+(2, 2, 2, 4, 'Good souvlaki and the grill plate was big', '2026-11-23'),
+(3, 3, 3, 5, 'Best linguine I ordered online', '2026-11-26'),
+(4, 4, 4, 2, 'Chicken tikka was cold when it arrived', '2026-11-29'),
+(5, 5, 5, 4, 'Fresh sushi, miso soup was nice', '2026-12-02'),
+(6, 6, 6, 3, 'Bowls were ok but a bit expensive', '2026-12-04'),
+(7, 7, 7, 5, 'Pizza was hot and very tasty', '2026-12-06'),
 (8, 8, 8, 1, 'Waited more than one hour and burger was wrong', '2026-12-09'),
 (9, 13, 7, 4, 'Adana kebab was good, will order again', '2026-12-18'),
 (10, 16, 5, 5, 'Excellent pasta and very fresh seafood', '2026-10-12'),
