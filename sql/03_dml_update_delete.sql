@@ -36,7 +36,7 @@ WHERE customer_id = 999;
 -- Update a restaurant phone number and price of an item in menu
 
 UPDATE restaurants
-SET phone = '+357 22 100011'
+SET phone = '+357 22 100099'
 WHERE restaurant_id = 1;
 
 UPDATE menu_items
@@ -103,4 +103,24 @@ WHERE order_id = 999;
 DELETE FROM couriers
 WHERE courier_id = 999;
 
--- 22211329:
+-- 22211329: Payments and Reviews
+
+-- Customer paid for order 11 so the payment is confirmed
+UPDATE payments
+SET payment_status = 'paid'
+WHERE order_id = 11;
+
+-- Customer changed the rating of review 6
+UPDATE reviews
+SET rating = 4
+WHERE review_id = 6;
+
+-- Insert a temporary review
+INSERT INTO reviews
+    (review_id, order_id, customer_id, rating, comment, review_date)
+VALUES
+    (999, 9, 9, 3, 'Demo review', '2026-12-18');
+
+-- Delete the temporary review
+DELETE FROM reviews
+WHERE review_id = 999;

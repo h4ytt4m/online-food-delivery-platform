@@ -119,57 +119,79 @@ VALUES
 (17, 6, 4, 6, 6, '2026-11-03', 'delivered', 2.00),
 (18, 8, 5, 8, 8, '2026-11-16', 'delivered', 3.00),
 (19, 9, 6, 9, 9, '2026-12-02', 'delivered', 2.50),
-(20, 10, 8, 10, 10, '2026-12-14', 'delivered', 2.00);
+(20, 10, 8, 10, 10, '2026-12-14', 'delivered', 2.00),
+(21, 1, 3, 1, 1, '2026-12-16', 'delivered', 2.50);
+
 -- Insert sample order items
 INSERT INTO order_items
     (order_id, item_id, quantity, unit_price)
 VALUES
 (1, 1, 2, 10.50),
 (1, 11, 2, 4.00),
-
 (2, 2, 2, 12.00),
 (2, 13, 1, 19.00),
-
 (3, 3, 1, 16.50),
 (3, 12, 2, 7.50),
-
 (4, 4, 2, 14.00),
 (4, 14, 1, 4.00),
-
 (5, 5, 2, 18.00),
 (5, 15, 1, 8.50),
-
 (6, 6, 1, 11.50),
 (6, 16, 1, 19.00),
-
 (7, 7, 2, 13.00),
 (7, 17, 2, 4.00),
-
 (8, 8, 1, 14.50),
 (8, 18, 2, 8.50),
-
 (9, 9, 1, 19.00),
 (9, 19, 1, 10.50),
-
 (10, 10, 2, 8.50),
 (10, 20, 2, 4.00),
-
 (11, 3, 1, 16.50),
 (11, 12, 1, 7.50),
-
-(12, 7, 1, 13.00),
 (12, 21, 1, 14.50),
-
-
 (12, 7, 1, 13.00),
-(12, 21, 1, 14.50),
-
 (13, 22, 1, 15.00),
-
 (14, 1, 1, 10.50),
 (15, 2, 2, 12.00),
 (16, 3, 1, 16.50),
 (17, 4, 1, 14.00),
 (18, 5, 1, 18.00),
 (19, 6, 2, 11.50),
-(20, 8, 1, 14.50);
+(20, 8, 1, 14.50),
+(21, 3, 1, 16.50);
+
+
+-- Insert sample payments
+INSERT INTO payments
+    (payment_id, order_id, amount, method, payment_date, payment_status)
+VALUES
+(1, 1, 31.00, 'card', '2026-11-20', 'paid'),
+(2, 2, 45.50, 'cash', '2026-11-22', 'paid'),
+(3, 3, 34.50, 'online', '2026-11-25', 'paid'),
+(4, 4, 34.00, 'card', '2026-11-28', 'paid'),
+(5, 5, 48.00, 'online', '2026-12-01', 'paid'),
+(6, 6, 33.00, 'cash', '2026-12-03', 'paid'),
+(7, 7, 36.00, 'card', '2026-12-05', 'paid'),
+(8, 8, 34.00, 'online', '2026-12-08', 'paid'),
+(9, 9, 32.50, 'card', '2026-12-10', 'paid'),
+(10, 10, 27.00, 'online', '2026-12-12', 'paid'),
+(11, 11, 26.50, 'cash', '2026-12-15', 'pending'),
+(12, 12, 27.50, 'card', '2026-12-18', 'refunded'),
+(13, 13, 17.50, 'cash', '2026-12-17', 'paid');
+
+-- Insert sample reviews
+INSERT INTO reviews
+    (review_id, order_id, customer_id, rating, comment, review_date)
+VALUES
+(1, 1, 1, 5, 'Salad was fresh and the lemonade was great', '2026-11-21'),
+(2, 2, 2, 4, 'Good souvlaki and the grill plate was big', '2024-11-23'),
+(3, 3, 3, 5, 'Best linguine I ordered online', '2025-11-26'),
+(4, 4, 4, 2, 'Chicken tikka was cold when it arrived', '2025-11-29'),
+(5, 5, 5, 4, 'Fresh sushi, miso soup was nice', '2022-12-02'),
+(6, 6, 6, 3, 'Bowls were ok but a bit expensive', '2024-12-04'),
+(7, 7, 7, 5, 'Pizza was hot and very tasty', '2025-12-06'),
+(8, 8, 8, 1, 'Waited more than one hour and burger was wrong', '2026-12-09'),
+(9, 13, 7, 4, 'Adana kebab was good, will order again', '2026-12-18'),
+(10, 16, 5, 5, 'Excellent pasta and very fresh seafood', '2026-10-12'),
+(11, 21, 1, 4, 'Good linguine and fast delivery', '2026-12-17');
+

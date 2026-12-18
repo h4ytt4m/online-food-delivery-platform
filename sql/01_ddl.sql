@@ -82,8 +82,10 @@ CREATE TABLE orders (
     courier_id INT,
     address_id INT NOT NULL,
     order_date DATE NOT NULL,
+    UNIQUE (order_id, customer_id),
     status VARCHAR(20) NOT NULL DEFAULT 'pending' ,
     delivery_fee DECIMAL(8,2) NOT NULL DEFAULT 0,
+    CONSTRAINT chk_orders_delivery_fee CHECK (delivery_fee >= 0),
 
     CONSTRAINT chk_orders_status
     CHECK ( status IN ('pending', 'preparing', 'on_the_way', 'delivered', 'cancelled')),
@@ -101,7 +103,7 @@ CREATE TABLE orders (
     FOREIGN KEY (address_id) REFERENCES addresses (address_id)
 );
 
---Create order_items table
+-- Create order_items table
 
 CREATE TABLE order_items(
     order_id INT NOT NULL,
@@ -114,6 +116,9 @@ CREATE TABLE order_items(
     CONSTRAINT chk_order_items_quantity
     CHECK (quantity > 0),
 
+    CONSTRAINT chk_order_items_unit_price 
+    CHECK (unit_price > 0),
+
     CONSTRAINT fk_order_items_order
     FOREIGN KEY (order_id) REFERENCES orders (order_id),
 
@@ -123,5 +128,42 @@ CREATE TABLE order_items(
 
 -- Create Payments Table
 
+CREATE TABLE payments (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL UNIQUE,
+    amount DECIMAL(8,2) NOT NULL,
+    method VARCHAR(10) NOT NULL,
+    payment_date DATE DEFAULT (CURRENT_DATE),
+    payment_status VARCHAR(10) NOT NULL DEFAULT 'pending',
+
+    CONSTRAINT chk_payments_amount
+    CHECK (amount > 0),
+
+    CONSTRAINT chk_payments_method
+    CHECK (method IN ('cash', 'card', 'online')),
+
+    CONSTRAINT chk_payments_status
+    CHECK (payment_status IN ('pending', 'paid', 'refunded')),
+
+    CONSTRAINT fk_payments_order
+    FOREIGN KEY (order_id)
+    REFERENCES orders (order_id)
+);
 
 -- Create Reviews Table
+
+CREATE TABLE reviews (
+    review_id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL UNIQUE,
+    customer_id INT NOT NULL,
+    rating INT NOT NULL,
+    comment VARCHAR(255),
+    review_date DATE DEFAULT (CURRENT_DATE),
+
+    CONSTRAINT chk_reviews_rating
+    CHECK (rating BETWEEN 1 AND 5),
+
+    CONSTRAINT fk_reviews_order_customer
+    FOREIGN KEY (order_id, customer_id)
+    REFERENCES orders (order_id, customer_id)
+);

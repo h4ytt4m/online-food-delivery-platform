@@ -63,15 +63,25 @@ Execute the SQL scripts in the following order using MySQL:
 
 ```text
 online-food-delivery-platform/
+│
 ├── erd/
-│   ├── Relational_model.md
 │   ├── ERD_online_delivery_platform.jpeg
-│   └── online_food_delivery_erd.drawio
+│   ├── online_food_delivery_erd.drawio
+│   └── Relational_model.md
+│
 ├── sql/
 │   ├── 01_ddl.sql
 │   ├── 02_dml_insert.sql
 │   ├── 03_dml_update_delete.sql
 │   └── 04_queries.sql
+│
+├── screenshots/
+│   ├── tables/
+│   └── queries/
+│
+├── report/
+│   └── Final_Report.pdf
+│
 ├── README.md
 └── .gitignore
 ```
